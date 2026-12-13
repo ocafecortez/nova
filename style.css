@@ -287,3 +287,63 @@ body.ready .headline .line{opacity:1;transform:none}
 .torra-panel.final .torra-lead{display:none}
 .torra-panel.final .roast-scale{margin-top:24px}
 .topbar.solid{background:rgba(15,32,24,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(243,236,223,.06)}
+
+/* ===== versão com fotos e vídeo reais ===== */
+.photo-stack{position:absolute;inset:0;overflow:hidden;background:#120b07}
+.photo-stack .ph,.photo-stack video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+.ph-shade{position:absolute;inset:0;pointer-events:none}
+.credits{font-size:12px;opacity:.6;max-width:60em}
+
+/* fruto */
+#fruto .stage{background:#1e120a}
+.fruto-photos{left:auto;width:62%;background:#1e120a;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%);mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
+.ph-fruto{object-position:60% 20%;transform-origin:62% 30%}
+.ph-dentro{opacity:0;object-position:center 45%}
+.fruto-photos .ph-shade{background:radial-gradient(ellipse at 70% 40%,transparent 40%,rgba(18,10,6,.55) 100%)}
+.fruto-copy{max-width:min(700px,50vw)}
+
+/* natural */
+.natural-photos .ph{opacity:0}
+.natural-photos .ph:first-child{opacity:1}
+.sunlight{position:absolute;inset:0;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--sx,10%) var(--sy,20%),rgba(255,214,120,.9),rgba(255,170,60,.25) 35%,transparent 65%)}
+.ph-shade.side{background:linear-gradient(90deg,rgba(15,25,18,.92) 0%,rgba(15,25,18,.7) 38%,rgba(15,25,18,.05) 75%)}
+.natural-copy{position:relative;z-index:2;width:100%;max-width:min(620px,100%);margin-right:auto;padding:0 var(--pad)}
+
+/* torra */
+#torra .stage{justify-content:flex-end}
+.torra-photos .ph{opacity:0}
+.torra-photos .ph-verde{opacity:1}
+.torra-photos .torra-heat{position:absolute;inset:0;background:radial-gradient(circle at 30% 60%,rgba(255,110,20,var(--heat,0)),rgba(140,30,5,calc(var(--heat,0)*.5)) 40%,transparent 75%);mix-blend-mode:screen}
+.torra-shade{background:linear-gradient(270deg,rgba(14,9,5,.94) 0%,rgba(14,9,5,.8) 36%,rgba(14,9,5,.1) 70%)}
+.torra-photos .smoke{top:auto;bottom:10%;left:30%;width:420px;height:520px;margin-left:-210px}
+.torra-photos .smoke i{width:160px;height:160px}
+.torra-photos .smoke i:nth-child(5){animation-delay:2.6s;margin-left:50px}
+#torra .stage-name{position:absolute;left:var(--pad);bottom:9vh;z-index:2;margin:0;font-size:clamp(28px,3vw,44px);text-shadow:0 4px 30px rgba(0,0,0,.7)}
+#torra .torra-panel{position:relative;z-index:2;margin-right:var(--pad);width:min(560px,46vw)}
+
+/* xícara */
+#xicara .stage{justify-content:flex-end;padding-bottom:7vh}
+.pour{object-position:center 30%}
+.ph-shade.bottom{background:linear-gradient(0deg,rgba(10,7,5,.95) 0%,rgba(10,7,5,.6) 32%,rgba(10,7,5,0) 60%)}
+.xicara-copy{position:relative;z-index:2}
+
+@media (max-width:760px){
+  .fruto-photos{width:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 32%,#000 60%);mask-image:linear-gradient(180deg,transparent 0%,transparent 32%,#000 60%)}
+  .ph-fruto{object-position:55% 15%}
+  .fruto-copy{max-width:none}
+  .ph-shade.side{background:linear-gradient(180deg,rgba(15,25,18,.15) 0%,rgba(15,25,18,.75) 40%,rgba(15,25,18,.95) 100%)}
+  #natural .stage{align-items:flex-end;padding-bottom:6vh}
+  #torra .stage{align-items:flex-end;padding-bottom:4vh}
+  .torra-shade{background:linear-gradient(0deg,rgba(14,9,5,.96) 0%,rgba(14,9,5,.85) 60%,rgba(14,9,5,.2) 100%)}
+  #torra .torra-panel{width:auto;margin:0 20px}
+  #torra .stage-name{left:20px;top:14vh;bottom:auto;font-size:26px}
+  .torra-photos .smoke{left:50%;bottom:45%}
+  #xicara .stage{padding-bottom:5vh}
+}
+.ph-shade.side{background:linear-gradient(90deg,rgba(12,20,14,.96) 0%,rgba(12,20,14,.88) 40%,rgba(12,20,14,.35) 65%,rgba(12,20,14,0) 85%)}
+.natural-copy .lead{color:rgba(243,236,223,.82)}
+@media (max-width:760px){.ph-shade.side{background:linear-gradient(180deg,rgba(12,20,14,.1) 0%,rgba(12,20,14,.8) 38%,rgba(12,20,14,.97) 100%)}}
+#xicara .photo-stack video{height:72%;bottom:auto}
+#xicara .ph-shade.bottom{background:linear-gradient(0deg,#0a0705 0%,#0a0705 30%,rgba(10,7,5,.4) 45%,rgba(10,7,5,0) 60%)}
+@media (max-width:760px){#xicara .photo-stack video{height:62%}}
+@media (max-width:760px){.fruto-photos{top:30vh}}

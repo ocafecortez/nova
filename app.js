@@ -27,89 +27,54 @@
     return total > 0 ? clamp(-r.top / total) : (r.top < innerHeight / 2 ? 1 : 0);
   };
 
-  /* ---------- 1. fruto ---------- */
+  /* ---------- 1. fruto (foto do ramo → grãos nas mãos) ---------- */
   const fr = {
-    el: $('#fruto'), left: $('#fruto .half.left'), right: $('#fruto .half.right'), skin: $('#fruto .skin'),
-    seeds: $('#fruto .seeds'), stem: $('#fruto .stem'), glow: $('#fruto .sugar-glow'),
-    copy: $('.fruto-copy'), headline: $('.headline'), answer: $('.fruto-answer'), cherry: $('.cherry'), hint: $('.scroll-hint')
+    el: $('#fruto'), ph: $('.ph-fruto'), in: $('.ph-dentro'),
+    headline: $('.headline'), answer: $('.fruto-answer'), copy: $('.fruto-copy'), hint: $('.scroll-hint')
   };
   function fruto(p) {
-    const open = ease(seg(p, .18, .62));
-    fr.skin.style.opacity = open > 0 ? 0 : 1;
-    [fr.left, fr.right].forEach(h => h.style.opacity = open > 0 ? 1 : 0);
-    fr.left.style.transform = `translateX(${-open * 85}px) rotate(${-open * 18}deg)`;
-    fr.right.style.transform = `translateX(${open * 85}px) rotate(${open * 18}deg)`;
-    fr.stem.style.transform = `translate(${open * 130}px, ${-open * 60}px) rotate(${open * 25}deg)`;
-    fr.stem.style.opacity = 1 - open;
-    fr.seeds.style.opacity = open;
-    fr.seeds.style.transform = `scale(${lerp(.7, 1.08, open)})`;
-    fr.glow.setAttribute('opacity', (open * .55).toFixed(3));
-    fr.headline.style.opacity = 1 - seg(p, .1, .35) * .75;
-    const ans = seg(p, .4, .6);
+    const zoom = ease(seg(p, .05, .6));
+    fr.ph.style.transform = `scale(${lerp(1, 2.4, zoom)})`;
+    const cross = ease(seg(p, .42, .62));
+    fr.ph.style.opacity = 1 - cross;
+    fr.in.style.opacity = cross;
+    fr.in.style.transform = `scale(${lerp(1.25, 1.02, ease(seg(p, .42, 1)))})`;
+    fr.headline.style.opacity = 1 - seg(p, .12, .38) * .75;
+    const ans = seg(p, .45, .62);
     fr.answer.style.opacity = ans;
     fr.answer.style.transform = `translateY(${(1 - ans) * 20}px)`;
-    fr.el.style.setProperty('--p', p);
-    fr.cherry.style.setProperty('--open', open);
     fr.hint.style.opacity = 1 - seg(p, 0, .08);
-    // no fim a semente "desce" para o próximo capítulo
-    const out = seg(p, .82, 1);
-    fr.cherry.style.opacity = 1 - out;
-    fr.copy.style.opacity = 1 - out;
+    fr.copy.style.opacity = 1 - seg(p, .85, 1);
   }
 
-  /* ---------- 2. processo natural ---------- */
+  /* ---------- 2. processo natural (3 fotos de secagem) ---------- */
   const na = {
-    el: $('#natural'), sun: $('#natural .sun'), sky: $('#natural .sky'), body: $('.dry-body'),
-    hi: $('.dry-hi'), mid: $('.dry-mid'), lo: $('.dry-lo'), wr: $('.wrinkles'),
-    fill: $('.meter-fill'), val: $('.sweet-val'), day: $('.day-num'), sugars: $('.sugars')
+    phs: $$('.natural-photos .ph'), sun: $('.sunlight'),
+    fill: $('.meter-fill'), val: $('.sweet-val'), day: $('.day-num')
   };
-  // partículas de açúcar
-  const NS = 'http://www.w3.org/2000/svg';
-  const parts = Array.from({ length: 26 }, (_, i) => {
-    const c = document.createElementNS(NS, 'circle');
-    const a = (i / 26) * Math.PI * 2 + Math.random() * .3;
-    const r0 = 150 + Math.random() * 40;
-    c.setAttribute('r', (2 + Math.random() * 3).toFixed(1));
-    na.sugars.appendChild(c);
-    return { c, a, r0, d: Math.random() * .35 };
-  });
   function natural(p) {
     const t = seg(p, .05, .9);
-    // sol cruza o céu
-    na.sun.style.setProperty('--sx', lerp(8, 92, t));
-    na.sun.style.setProperty('--sy', 70 - Math.sin(t * Math.PI) * 58);
-    na.sky.style.background = `linear-gradient(180deg, rgba(255,200,110,${(Math.sin(t * Math.PI) * .22).toFixed(3)}), rgba(255,160,80,0) 70%)`;
-    // fruto seca
-    na.hi.setAttribute('stop-color', ramp([[0, '#ff6a5a'], [.5, '#b8443a'], [1, '#6a3a2a']], t));
-    na.mid.setAttribute('stop-color', ramp([[0, '#d0222e'], [.5, '#7a1a2a'], [1, '#3b1d17']], t));
-    na.lo.setAttribute('stop-color', ramp([[0, '#6e0d18'], [.5, '#3a0c12'], [1, '#1c0d09']], t));
-    na.body.style.transform = `scale(${lerp(1, .84, t)})`;
-    na.wr.setAttribute('opacity', seg(t, .35, 1).toFixed(3));
-    // açúcar migra para o centro
-    parts.forEach(o => {
-      const k = clamp((t - o.d) / .6);
-      const r = lerp(o.r0, 8, ease(k));
-      o.c.setAttribute('cx', (200 + Math.cos(o.a + k * 1.2) * r).toFixed(1));
-      o.c.setAttribute('cy', (200 + Math.sin(o.a + k * 1.2) * r).toFixed(1));
-      o.c.setAttribute('opacity', (t > 0.02 ? (1 - k * .7) : 0).toFixed(2));
-    });
+    const a = ease(seg(t, .25, .45)), b = ease(seg(t, .62, .82));
+    na.phs[0].style.opacity = 1;
+    na.phs[1].style.opacity = a;
+    na.phs[2].style.opacity = b;
+    na.phs.forEach(im => im.style.transform = `scale(${lerp(1.15, 1, t)}) translateY(${lerp(0, -3, t)}%)`);
+    na.sun.style.setProperty('--sx', lerp(5, 95, t) + '%');
+    na.sun.style.setProperty('--sy', (40 - Math.sin(t * Math.PI) * 35) + '%');
     const s = Math.round(ease(t) * 100);
     na.fill.style.transform = `scaleX(${s / 100})`;
     na.val.textContent = s + '%';
     na.day.textContent = t < .3 ? 'Fruto maduro' : t < .65 ? 'Secando ao sol' : t < .95 ? 'Açúcares no grão' : 'Pronto para a seleção';
   }
 
-  /* ---------- 4. torra ---------- */
+  /* ---------- 4. torra (fotos reais do verde ao escuro) ---------- */
   const to = {
-    el: $('#torra'), body: $('.bean-body'), groove: $('.bean-groove'), bean: $('.bean'), label: $('.stage-label'),
+    el: $('#torra'), phs: $$('.torra-photos .ph'), label: $('.stage-label'),
     panel: $('.torra-panel'), warn: $('.torra-warn'), sweet: $('.bar.sweet b'), bitter: $('.bar.bitter b'),
-    steps: $$('.roast-scale li'), stage: $('#torra .stage'), visual: $('.torra-visual')
+    steps: $$('.roast-scale li')
   };
-  const beanStops = [[0, '#8fa36a'], [.3, '#d8c27a'], [.55, '#b07a45'], [.75, '#6b3e22'], [1, '#22120a']];
-  const grooveStops = [[0, '#5f7344'], [.3, '#a8904e'], [.55, '#7a4f2a'], [.75, '#3e2312'], [1, '#0d0603']];
   const names = [[.15, 'Grão verde'], [.42, 'Torra clara'], [.66, 'Canela'], [.86, 'Torra média ✦'], [1.01, 'Torra escura']];
   function roastT(p) {
-    // 0 → .5: verde até média | .5 → .66: passa do ponto | .66–.72 segura | .72 → .86 volta | resto: final
     if (p < .5) return lerp(0, .75, ease(seg(p, .04, .5)));
     if (p < .66) return lerp(.75, 1, ease(seg(p, .5, .66)));
     if (p < .72) return 1;
@@ -117,13 +82,17 @@
   }
   function torra(p) {
     const t = roastT(p);
-    to.body.setAttribute('fill', ramp(beanStops, t));
-    to.groove.setAttribute('stroke', ramp(grooveStops, t));
+    const [verde, m1, m2, esc] = to.phs;
+    const yel = seg(t, .1, .45);
+    verde.style.filter = `sepia(${(yel * .75).toFixed(2)}) saturate(${(1 + yel * .3).toFixed(2)}) brightness(${(1 - yel * .12).toFixed(2)}) hue-rotate(${(-yel * 12).toFixed(1)}deg)`;
+    m1.style.opacity = ease(seg(t, .38, .6));
+    m2.style.opacity = ease(seg(t, .6, .75));
+    esc.style.opacity = ease(seg(t, .8, .97));
+    const z = lerp(1.18, 1, p);
+    to.phs.forEach(im => im.style.transform = `scale(${z.toFixed(3)})`);
     to.el.style.setProperty('--t', t);
-    to.el.style.setProperty('--heat', (Math.max(0, t - .2) * .55).toFixed(3));
+    to.el.style.setProperty('--heat', (Math.max(0, t - .3) * .5).toFixed(3));
     to.el.style.setProperty('--smoke', seg(t, .82, 1).toFixed(3));
-    to.bean.style.setProperty('--spin', (p * 220).toFixed(1));
-    to.bean.style.setProperty('--bs2', lerp(.92, 1.08, t).toFixed(3));
     to.label.textContent = names.find(n => t <= n[0])[1];
     const sweet = t <= .75 ? lerp(.12, .92, t / .75) : lerp(.92, .22, (t - .75) / .25);
     const bitter = t <= .75 ? lerp(.04, .16, t / .75) : lerp(.16, .95, (t - .75) / .25);
@@ -135,13 +104,18 @@
     to.panel.classList.toggle('final', p >= .86);
   }
 
-  /* ---------- 7. xícara ---------- */
-  const xi = { el: $('#xicara'), coffee: $('.coffee'), steam: $('.steam'), parts: ['.x1', '.x2', '.x3', '.x-cta'].map(s => $(s)) };
+  /* ---------- 7. xícara (vídeo controlado pela rolagem) ---------- */
+  const xi = { video: $('.pour'), parts: ['.x1', '.x2', '.x3', '.x-cta'].map(s => $(s)) };
+  const V0 = .4, V1 = 30;
+  let vTarget = V0, vBusy = false;
+  let vTimer;
+  function seekVideo() { if (vBusy || xi.video.readyState < 1) return; vBusy = true; xi.video.currentTime = vTarget; clearTimeout(vTimer); vTimer = setTimeout(() => { vBusy = false; }, 500); }
+  xi.video.addEventListener('seeked', () => { vBusy = false; if (Math.abs(xi.video.currentTime - vTarget) > .05) seekVideo(); });
+  xi.video.addEventListener('loadedmetadata', seekVideo);
   function xicara(p) {
-    const f = ease(seg(p, .05, .6));
-    xi.coffee.setAttribute('y', lerp(240, 62, f).toFixed(1));
-    xi.steam.style.setProperty('--steam', seg(p, .45, .7));
-    const at = [.08, .45, .6, .7];
+    vTarget = lerp(V0, V1, seg(p, .02, .8));
+    seekVideo();
+    const at = [.12, .55, .7, .8];
     xi.parts.forEach((el, i) => el.classList.toggle('show', p >= at[i]));
   }
 
