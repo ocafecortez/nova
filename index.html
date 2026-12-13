@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Cortez — A jornada do doce</title>
+<meta name="description" content="Role e acompanhe o fruto do café até a sua xícara. Café Cortez: 100% Arábica, processo natural, torra média e doçura natural, sem amargor.">
+<meta name="theme-color" content="#14291e">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Barra superior -->
+<header class="topbar">
+  <a href="#fruto" class="brand" aria-label="Café Cortez, início"><img src="img/logoheader.png" alt="Café Cortez" width="150" height="50"></a>
+  <nav class="journey" aria-label="Etapas da jornada">
+    <a href="#fruto" data-step="fruto"><i></i><span>Fruto</span></a>
+    <a href="#natural" data-step="natural"><i></i><span>Sol</span></a>
+    <a href="#classificador" data-step="classificador"><i></i><span>Seleção</span></a>
+    <a href="#torra" data-step="torra"><i></i><span>Torra</span></a>
+    <a href="#formatos" data-step="formatos"><i></i><span>Ritual</span></a>
+    <a href="#xicara" data-step="xicara"><i></i><span>Xícara</span></a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="https://api.whatsapp.com/message/YENGHKDQBPBRJ1" target="_blank" rel="noopener">Comprar</a>
+</header>
+<div class="progress" aria-hidden="true"><b></b></div>
+
+<main>
+
+<!-- 1. O FRUTO -->
+<section id="fruto" class="scene" data-scene="fruto" style="--len:260vh">
+  <div class="stage">
+    <div class="fruto-bg" aria-hidden="true"></div>
+    <div class="fruto-copy">
+      <p class="eyebrow">Café Cortez · 100% Arábica</p>
+      <h1 class="headline">
+        <span class="line l1">Se o fruto é doce,</span>
+        <span class="line l2">por que <em>seu café</em></span>
+        <span class="line l3">ainda é amargo?</span>
+      </h1>
+      <p class="fruto-answer">A resposta está <em>dentro</em> dele.</p>
+    </div>
+
+    <svg class="cherry" viewBox="0 0 400 420" aria-hidden="true">
+      <defs>
+        <radialGradient id="gCherry" cx="38%" cy="35%" r="70%">
+          <stop offset="0" stop-color="#ff6a5a"/>
+          <stop offset=".45" stop-color="#d0222e"/>
+          <stop offset="1" stop-color="#6e0d18"/>
+        </radialGradient>
+        <radialGradient id="gPulp" cx="50%" cy="50%" r="60%">
+          <stop offset="0" stop-color="#fff2c4"/>
+          <stop offset=".7" stop-color="#f6d98a"/>
+          <stop offset="1" stop-color="#e9b85a"/>
+        </radialGradient>
+        <linearGradient id="gSeed" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e9e6bf"/>
+          <stop offset="1" stop-color="#b9bf8a"/>
+        </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="14"/>
+        </filter>
+      </defs>
+      <!-- brilho de açúcar -->
+      <circle class="sugar-glow" cx="200" cy="225" r="90" fill="#f4c222" filter="url(#glow)" opacity="0"/>
+      <!-- sementes -->
+      <g class="seeds">
+        <path d="M196 140 C150 140 128 185 128 225 C128 268 152 305 196 308 Z" fill="url(#gSeed)"/>
+        <path d="M204 140 C250 140 272 185 272 225 C272 268 248 305 204 308 Z" fill="url(#gSeed)"/>
+        <path d="M185 160 C170 200 172 250 186 290" stroke="#8d9463" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M215 160 C230 200 228 250 214 290" stroke="#8d9463" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- metades -->
+      <g class="half left">
+        <path d="M200 95 A130 130 0 0 0 200 355 Z" fill="url(#gCherry)"/>
+        <path d="M200 112 A113 113 0 0 0 200 338 Z" fill="url(#gPulp)" class="pulp"/>
+      </g>
+      <g class="half right">
+        <path d="M200 95 A130 130 0 0 1 200 355 Z" fill="url(#gCherry)"/>
+        <path d="M200 112 A113 113 0 0 1 200 338 Z" fill="url(#gPulp)" class="pulp"/>
+      </g>
+      <g class="skin">
+        <circle cx="200" cy="225" r="130" fill="url(#gCherry)"/>
+        <ellipse cx="152" cy="168" rx="34" ry="20" fill="#fff" opacity=".35" transform="rotate(-30 152 168)"/>
+        <circle cx="200" cy="99" r="7" fill="#5a0d14"/>
+      </g>
+      <g class="stem">
+        <path d="M200 98 C204 70 216 46 240 24" stroke="#4d6b2f" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M238 28 C270 4 320 6 342 30 C310 54 262 56 238 28 Z" fill="#3f6b35"/>
+        <path d="M240 28 C280 26 310 28 338 30" stroke="#2c4f27" stroke-width="2" fill="none"/>
+      </g>
+    </svg>
+
+    <p class="scroll-hint" aria-hidden="true"><span></span>Role para abrir o fruto</p>
+  </div>
+</section>
+
+<!-- 2. PROCESSO NATURAL -->
+<section id="natural" class="scene" data-scene="natural" style="--len:280vh">
+  <div class="stage">
+    <div class="sky" aria-hidden="true"><div class="sun"></div></div>
+    <div class="natural-grid">
+      <div class="natural-copy">
+        <p class="eyebrow">Capítulo 2 · Processo Natural</p>
+        <h2>O grão seca <em>dentro</em> do próprio fruto.</h2>
+        <p class="lead">Sem lavar, sem pressa. Dia após dia ao sol, os açúcares do fruto ficam com o grão. É daqui que vem a doçura que você vai sentir lá na xícara.</p>
+        <div class="meter" role="img" aria-label="Doçura acumulada no grão">
+          <div class="meter-label"><span>Doçura no grão</span><b class="sweet-val">0%</b></div>
+          <div class="meter-track"><div class="meter-fill"></div></div>
+        </div>
+        <p class="day-count"><span class="day-num">Fruto maduro</span></p>
+      </div>
+      <div class="natural-visual" aria-hidden="true">
+        <svg viewBox="0 0 400 400" class="dry-cherry">
+          <defs>
+            <radialGradient id="gDry" cx="38%" cy="35%" r="70%">
+              <stop offset="0" class="dry-hi" stop-color="#ff6a5a"/>
+              <stop offset=".5" class="dry-mid" stop-color="#d0222e"/>
+              <stop offset="1" class="dry-lo" stop-color="#6e0d18"/>
+            </radialGradient>
+          </defs>
+          <g class="dry-body">
+            <circle cx="200" cy="200" r="120" fill="url(#gDry)"/>
+            <g class="wrinkles" fill="none" stroke="#1b0b08" stroke-width="3" stroke-linecap="round" opacity="0">
+              <path d="M120 170 C150 160 160 190 190 178"/>
+              <path d="M210 120 C220 150 250 150 262 172"/>
+              <path d="M140 240 C170 230 180 260 214 250"/>
+              <path d="M232 214 C252 236 280 226 296 244"/>
+              <path d="M170 300 C190 286 214 300 240 290"/>
+            </g>
+          </g>
+          <g class="sugars"></g>
+        </svg>
+        <div class="bed" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. O CLASSIFICADOR -->
+<section id="classificador" class="classificador" data-step-section="classificador">
+  <div class="farmer-wrap">
+    <img class="farmer" src="img/farmer.webp" alt="Produtor e Vítor Cortez conversando no cafezal" loading="lazy">
+    <div class="farmer-shade"></div>
+    <blockquote class="quote reveal">
+      <p class="eyebrow">Capítulo 3 · Nossa curadoria</p>
+      <p class="quote-text">“O conhecimento que chega na sua xícara.”</p>
+      <p class="quote-body">O Café Cortez nasce da ideia de um classificador de café experiente que quer dividir esse conhecimento com você, por meio de uma curadoria de grãos. Buscamos os melhores grãos de excelentes produtores, que, com uma torra equilibrada, viram uma bebida única, com um sensorial inesquecível.</p>
+      <footer>Vítor Cortez <span>· Classificador de Café</span></footer>
+    </blockquote>
+  </div>
+
+  <div class="lens-block">
+    <div class="lens-copy reveal">
+      <h2>Um olhar treinado,<br><em>grão a grão.</em></h2>
+      <p class="lead">A curadoria passa pelo olhar de um classificador de café experiente. Passe o cursor (ou o dedo) sobre os grãos.</p>
+      <ul class="pillars">
+        <li><b>Grão selecionado</b><span>Os melhores grãos de excelentes produtores.</span></li>
+        <li><b>Curadoria especialista</b><span>Conhecimento de classificador na escolha.</span></li>
+        <li><b>Processo natural</b><span>Do campo à sua xícara.</span></li>
+      </ul>
+    </div>
+    <div class="lens-stage reveal" aria-label="Grãos de café verde nas mãos do classificador">
+      <img src="img/package.webp" alt="Mãos segurando grãos de café verde tirados de uma saca de juta" loading="lazy">
+      <div class="lens" aria-hidden="true"><span class="lens-tag">selecionado ✓</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. A TORRA -->
+<section id="torra" class="scene" data-scene="torra" style="--len:420vh">
+  <div class="stage">
+    <div class="torra-heat" aria-hidden="true"></div>
+    <div class="torra-grid">
+      <div class="torra-visual" aria-hidden="true">
+        <div class="smoke"><i></i><i></i><i></i><i></i></div>
+        <svg viewBox="0 0 220 280" class="bean">
+          <defs>
+            <radialGradient id="gBeanShine" cx="35%" cy="28%" r="60%">
+              <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse class="bean-body" cx="110" cy="140" rx="86" ry="118" fill="#8fa36a"/>
+          <path class="bean-groove" d="M110 30 C78 82 142 120 110 170 C88 205 112 232 110 252" stroke="#5f7344" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="110" cy="140" rx="86" ry="118" fill="url(#gBeanShine)" class="bean-shine"/>
+        </svg>
+        <div class="stage-name"><span class="stage-label">Grão verde</span></div>
+      </div>
+
+      <div class="torra-panel">
+        <p class="eyebrow">Capítulo 4 · A torra</p>
+        <h2 class="torra-title">Onde a maioria <em>queima</em> o doce.</h2>
+        <p class="lead torra-lead">Role e torre o grão você mesmo. Repare no que acontece com a doçura e com o amargor.</p>
+
+        <ol class="roast-scale" aria-label="Escala de torra">
+          <li data-at="0">Verde</li>
+          <li data-at=".3">Clara</li>
+          <li data-at=".55">Canela</li>
+          <li data-at=".75" class="sweetspot">Média</li>
+          <li data-at="1">Escura</li>
+        </ol>
+        <div class="roast-track"><b class="roast-dot"></b><i class="roast-mark"></i></div>
+
+        <div class="bars">
+          <div class="bar sweet"><span>Doçura</span><div><b></b></div></div>
+          <div class="bar bitter"><span>Amargor</span><div><b></b></div></div>
+        </div>
+
+        <p class="torra-warn">Torra escura carameliza demais, queima o açúcar e esconde defeitos. Sobra só o amargo.</p>
+
+        <div class="torra-final">
+          <p class="big">Por isso a gente para <em>aqui.</em></p>
+          <p class="sub">Torra média. Notas sensoriais do Café Cortez:</p>
+          <ul class="notes">
+            <li>Chocolate ao leite</li>
+            <li>Caramelo</li>
+            <li>Frutadas suaves</li>
+            <li>Final longo e doce</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PERFIL -->
+<section class="perfil" data-step-section="torra">
+  <div class="perfil-inner reveal">
+    <p class="eyebrow">Perfil sensorial</p>
+    <h2>O grão que faz <em>a diferença.</em></h2>
+    <div class="dials">
+      <div class="dial" style="--v:.9"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50" class="arc"/></svg><b>Alta</b><span>Doçura</span></div>
+      <div class="dial" style="--v:.25"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50" class="arc"/></svg><b>Baixa</b><span>Acidez</span></div>
+      <div class="dial" style="--v:.75"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50" class="arc"/></svg><b>Aveludado</b><span>Corpo</span></div>
+      <div class="dial" style="--v:.6"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="50" class="arc"/></svg><b>Média</b><span>Torra</span></div>
+    </div>
+    <p class="tags"><span>100% Arábica</span><span>Processo natural</span><span>Torra média</span></p>
+  </div>
+</section>
+
+<!-- 6. FORMATOS -->
+<section id="formatos" class="formatos" data-step-section="formatos">
+  <div class="formatos-head reveal">
+    <p class="eyebrow">Capítulo 5 · Seu ritual</p>
+    <h2>Do jeito que <em>você</em> prefere.</h2>
+  </div>
+
+  <div class="ritual">
+    <div class="ritual-tabs" role="tablist" aria-label="Formatos do Café Cortez">
+      <button role="tab" aria-selected="true" data-p="graos">Em grãos<small>250g · 1kg</small></button>
+      <button role="tab" aria-selected="false" data-p="moido">Moído<small>250g · 1kg</small></button>
+      <button role="tab" aria-selected="false" data-p="drip">Drip Coffee<small>10 sachês</small></button>
+    </div>
+
+    <div class="ritual-body">
+      <div class="pack-stage" aria-live="polite">
+        <div class="pack-halo"></div>
+        <img class="pack" src="img/prod-graos.webp" alt="Embalagem Café Cortez em grãos" width="377" height="661">
+      </div>
+      <div class="ritual-info">
+        <h3 class="r-title">Para quem mói na hora</h3>
+        <p class="r-text">A escolha perfeita para a sua máquina de espresso e moagem em casa. Use 10g de Café Cortez para cada 100ml de água. Prefira água filtrada ou mineral.</p>
+        <ul class="r-methods"></ul>
+        <div class="r-cta">
+          <a class="btn btn-gold" href="https://api.whatsapp.com/message/YENGHKDQBPBRJ1" target="_blank" rel="noopener">Comprar pelo WhatsApp</a>
+          <a class="btn btn-ghost" href="https://lista.mercadolivre.com.br/_CustId_3363492632" target="_blank" rel="noopener">Ver no Mercado Livre</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- calculadora -->
+  <div class="calc reveal">
+    <div class="calc-copy">
+      <h3>Quanto café usar?</h3>
+      <p>Arraste e descubra a medida certa para o seu Cortez.</p>
+    </div>
+    <div class="calc-ui">
+      <label for="ml">Água</label>
+      <input id="ml" type="range" min="100" max="1000" step="50" value="300">
+      <div class="calc-out">
+        <div><b class="out-ml">300</b><span>ml de água</span></div>
+        <div class="eq">→</div>
+        <div><b class="out-g">30</b><span>g de Café Cortez</span></div>
+      </div>
+      <p class="calc-note">Proporção da casa: 10g para cada 100ml. Escalde o filtro antes. No Drip, use 80ml para uma bebida encorpada e 110ml para uma mais suave.</p>
+    </div>
+  </div>
+
+  <!-- métodos -->
+  <div class="metodos">
+    <h3 class="reveal">Aprenda com quem entende</h3>
+    <div class="metodos-row">
+      <a class="metodo reveal" href="https://www.instagram.com/reel/DO4RzTnkeSE/" target="_blank" rel="noopener"><span class="m-num">01</span><b>Prensa Francesa</b><span>O método do corpo</span><i>Assistir ↗</i></a>
+      <a class="metodo reveal" href="https://www.instagram.com/reel/DPkCmBQEe63/" target="_blank" rel="noopener"><span class="m-num">02</span><b>Clever Dripper</b><span>Imersão + filtro</span><i>Assistir ↗</i></a>
+      <a class="metodo reveal" href="https://www.instagram.com/reel/DFL6OstydLE/" target="_blank" rel="noopener"><span class="m-num">03</span><b>Espresso</b><span>Extração perfeita</span><i>Assistir ↗</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- 7. XÍCARA -->
+<section id="xicara" class="scene" data-scene="xicara" style="--len:220vh">
+  <div class="stage">
+    <div class="cup-wrap" aria-hidden="true">
+      <div class="steam"><i></i><i></i><i></i></div>
+      <svg viewBox="0 0 320 260" class="cup">
+        <defs>
+          <clipPath id="cupClip"><path d="M40 40 H250 V150 C250 210 210 240 145 240 C80 240 40 210 40 150 Z"/></clipPath>
+          <linearGradient id="gCoffee" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a0612f"/>
+            <stop offset=".08" stop-color="#5a3018"/>
+            <stop offset="1" stop-color="#2a1409"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#cupClip)">
+          <rect class="coffee" x="30" y="240" width="240" height="220" fill="url(#gCoffee)"/>
+        </g>
+        <path d="M40 40 H250 V150 C250 210 210 240 145 240 C80 240 40 210 40 150 Z" fill="none" stroke="#f3ecdf" stroke-width="8"/>
+        <path d="M250 80 C300 80 302 150 250 156" fill="none" stroke="#f3ecdf" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="145" cy="252" rx="130" ry="7" fill="#f3ecdf" opacity=".25"/>
+      </svg>
+    </div>
+    <div class="xicara-copy">
+      <p class="eyebrow">Capítulo final</p>
+      <h2 class="x1">Do fruto doce…</h2>
+      <h2 class="x2">…à xícara <em>doce.</em></h2>
+      <p class="x3">Sem açúcar. Sem amargor. Só café do jeito que ele nasceu para ser.</p>
+      <div class="x-cta">
+        <a class="btn btn-gold btn-lg" href="https://api.whatsapp.com/message/YENGHKDQBPBRJ1" target="_blank" rel="noopener">Quero o meu Cortez</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/cafecortez_/" target="_blank" rel="noopener">Siga @cafecortez_</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <img src="img/logoheader.png" alt="Café Cortez" width="150" height="50" loading="lazy">
+  <nav>
+    <a href="https://api.whatsapp.com/message/YENGHKDQBPBRJ1" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="https://www.instagram.com/cafecortez_/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://lista.mercadolivre.com.br/_CustId_3363492632" target="_blank" rel="noopener">Mercado Livre</a>
+    <a href="https://ocafecortez.github.io/guia/">Guia do Café Especial</a>
+  </nav>
+  <p>© 2026 Café Cortez. Feito com carinho e muito café. ☕</p>
+</footer>
+
+<a class="float-buy" href="https://api.whatsapp.com/message/YENGHKDQBPBRJ1" target="_blank" rel="noopener" aria-label="Comprar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3 1 2.6 1.1 2.8.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.3.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+  <span>Comprar</span>
+</a>
+
+<script src="app.js"></script>
+</body>
+</html>
