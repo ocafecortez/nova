@@ -347,3 +347,12 @@ body.ready .headline .line{opacity:1;transform:none}
 #xicara .ph-shade.bottom{background:linear-gradient(0deg,#0a0705 0%,#0a0705 30%,rgba(10,7,5,.4) 45%,rgba(10,7,5,0) 60%)}
 @media (max-width:760px){#xicara .photo-stack video{height:62%}}
 @media (max-width:760px){.fruto-photos{top:30vh}}
+
+/* ajustes do feedback */
+.journey i{display:none}
+@media (max-width:1000px){.journey{display:none}}
+#xicara.xicara-loop .photo-stack video{height:100%}
+#xicara.xicara-loop .ph-shade.bottom{background:linear-gradient(0deg,rgba(10,7,5,.92) 0%,rgba(10,7,5,.55) 40%,rgba(10,7,5,.15) 75%)}
+#xicara.xicara-loop .stage{justify-content:center;padding-bottom:0}
+#xicara.xicara-loop .xicara-copy{padding-top:28vh}
+@media (max-width:760px){#xicara.xicara-loop .photo-stack video{height:100%}#xicara.xicara-loop .xicara-copy{padding-top:34vh}}

@@ -33,18 +33,19 @@
     headline: $('.headline'), answer: $('.fruto-answer'), copy: $('.fruto-copy'), hint: $('.scroll-hint')
   };
   function fruto(p) {
-    const zoom = ease(seg(p, .05, .6));
-    fr.ph.style.transform = `scale(${lerp(1, 2.4, zoom)})`;
-    const cross = ease(seg(p, .42, .62));
+    // a resposta entra cedo e fica na tela a maior parte da rolagem
+    const zoom = ease(seg(p, 0, .32));
+    fr.ph.style.transform = `scale(${lerp(1, 2.2, zoom)})`;
+    const cross = ease(seg(p, .14, .32));
     fr.ph.style.opacity = 1 - cross;
     fr.in.style.opacity = cross;
-    fr.in.style.transform = `scale(${lerp(1.25, 1.02, ease(seg(p, .42, 1)))})`;
-    fr.headline.style.opacity = 1 - seg(p, .12, .38) * .75;
-    const ans = seg(p, .45, .62);
+    fr.in.style.transform = `scale(${lerp(1.2, 1.02, ease(seg(p, .14, 1)))})`;
+    fr.headline.style.opacity = 1 - seg(p, .08, .24) * .6;
+    const ans = ease(seg(p, .12, .26));
     fr.answer.style.opacity = ans;
     fr.answer.style.transform = `translateY(${(1 - ans) * 20}px)`;
-    fr.hint.style.opacity = 1 - seg(p, 0, .08);
-    fr.copy.style.opacity = 1 - seg(p, .85, 1);
+    fr.hint.style.opacity = 1 - seg(p, 0, .06);
+    fr.copy.style.opacity = 1 - seg(p, .94, 1);
   }
 
   /* ---------- 2. processo natural (3 fotos de secagem) ---------- */
@@ -104,22 +105,7 @@
     to.panel.classList.toggle('final', p >= .86);
   }
 
-  /* ---------- 7. xícara (vídeo controlado pela rolagem) ---------- */
-  const xi = { video: $('.pour'), parts: ['.x1', '.x2', '.x3', '.x-cta'].map(s => $(s)) };
-  const V0 = .4, V1 = 30;
-  let vTarget = V0, vBusy = false;
-  let vTimer;
-  function seekVideo() { if (vBusy || xi.video.readyState < 1) return; vBusy = true; xi.video.currentTime = vTarget; clearTimeout(vTimer); vTimer = setTimeout(() => { vBusy = false; }, 500); }
-  xi.video.addEventListener('seeked', () => { vBusy = false; if (Math.abs(xi.video.currentTime - vTarget) > .05) seekVideo(); });
-  xi.video.addEventListener('loadedmetadata', seekVideo);
-  function xicara(p) {
-    vTarget = lerp(V0, V1, seg(p, .02, .8));
-    seekVideo();
-    const at = [.12, .55, .7, .8];
-    xi.parts.forEach((el, i) => el.classList.toggle('show', p >= at[i]));
-  }
-
-  const renderers = { fruto, natural, torra, xicara };
+  const renderers = { fruto, natural, torra };
 
   /* ---------- barra de progresso + etapas ---------- */
   const bar = $('.progress b');
@@ -150,7 +136,7 @@
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
-  if (reduced) { fruto(.6); natural(1); torra(1); xicara(1); }
+  if (reduced) { fruto(.6); natural(1); torra(1); }
   frame();
 
   /* ---------- revelar ao entrar na tela ---------- */
