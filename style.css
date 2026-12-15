@@ -397,3 +397,34 @@ body.ready .headline .line{opacity:1;transform:none}
   .fruto-photos .ph-fruto{height:165%;top:-8%;object-position:58% 0}
 }
 .fruto-answer{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}
+
+/* ===== transições suaves entre seções ===== */
+:root{--fade:22vh}
+/* 1. home → secagem: a foto da home se dissolve no fundo */
+#fruto .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--fade);z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(30,18,10,0),#1e120a)}
+/* 2. secagem termina na mesma cor da seção do produtor */
+.natural-sec{background:linear-gradient(180deg,#1e120a 0%,#16241a 55%,var(--deep) 100%)}
+/* 3. foto do produtor entra a partir do fundo */
+.farmer-wrap::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--fade);z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--deep),rgba(15,32,24,0))}
+/* 4. torra: fotos entram e saem por degradê */
+#torra .stage::before,#torra .stage::after{content:"";position:absolute;left:0;right:0;height:var(--fade);z-index:3;pointer-events:none}
+#torra .stage::before{top:0;background:linear-gradient(180deg,var(--deep),rgba(15,32,24,0))}
+#torra .stage::after{bottom:0;background:linear-gradient(0deg,var(--deep),rgba(15,32,24,0))}
+/* 5. perfil sensorial no mesmo tom escuro (sem salto para o creme) */
+.perfil{background:radial-gradient(ellipse at 50% 40%,#1a3628 0%,var(--deep) 70%);color:var(--cream)}
+.perfil em,.perfil .eyebrow{color:var(--gold)}
+.dial circle{stroke:rgba(243,236,223,.1)}
+.dial .arc{stroke:var(--gold-soft)}
+.dial:first-child .arc{stroke:var(--gold)}
+.dial span{color:var(--muted)}
+.tags span{border-color:rgba(243,236,223,.22)}
+/* 6. formatos começa e termina no tom da vizinhança */
+.formatos{background:linear-gradient(180deg,var(--deep) 0%,var(--green2) 45%,var(--deep) 100%)}
+/* 7. vídeo da xícara entra por degradê e termina na cor do rodapé */
+#xicara .stage::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--fade);z-index:2;pointer-events:none;background:linear-gradient(180deg,var(--deep),rgba(15,32,24,0))}
+#xicara.xicara-loop .ph-shade.bottom{background:linear-gradient(0deg,#0b1711 0%,rgba(11,23,17,.6) 38%,rgba(11,23,17,.1) 75%)}
+.topbar.solid{background:rgba(11,23,17,.92)}
+/* degradês ficam atrás dos textos */
+#torra .stage::before,#torra .stage::after,#xicara .stage::before{z-index:1}
+#fruto .stage::after{z-index:1}
+@media (max-width:760px){.farmer-wrap::before{top:56px;height:18vw}}
