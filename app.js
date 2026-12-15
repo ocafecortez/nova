@@ -48,26 +48,6 @@
     fr.copy.style.opacity = 1 - seg(p, .94, 1);
   }
 
-  /* ---------- 2. processo natural (3 fotos de secagem) ---------- */
-  const na = {
-    phs: $$('.natural-photos .ph'), sun: $('.sunlight'),
-    fill: $('.meter-fill'), val: $('.sweet-val'), day: $('.day-num')
-  };
-  function natural(p) {
-    const t = seg(p, .05, .9);
-    const a = ease(seg(t, .25, .45)), b = ease(seg(t, .62, .82));
-    na.phs[0].style.opacity = 1;
-    na.phs[1].style.opacity = a;
-    na.phs[2].style.opacity = b;
-    na.phs.forEach(im => im.style.transform = `scale(${lerp(1.15, 1, t)}) translateY(${lerp(0, -3, t)}%)`);
-    na.sun.style.setProperty('--sx', lerp(5, 95, t) + '%');
-    na.sun.style.setProperty('--sy', (40 - Math.sin(t * Math.PI) * 35) + '%');
-    const s = Math.round(ease(t) * 100);
-    na.fill.style.transform = `scaleX(${s / 100})`;
-    na.val.textContent = s + '%';
-    na.day.textContent = t < .3 ? 'Fruto maduro' : t < .65 ? 'Secando ao sol' : t < .95 ? 'Açúcares no grão' : 'Pronto para a seleção';
-  }
-
   /* ---------- 4. torra (fotos reais do verde ao escuro) ---------- */
   const to = {
     el: $('#torra'), phs: $$('.torra-photos .ph'), label: $('.stage-label'),
@@ -105,7 +85,7 @@
     to.panel.classList.toggle('final', p >= .86);
   }
 
-  const renderers = { fruto, natural, torra };
+  const renderers = { fruto, torra };
 
   /* ---------- barra de progresso + etapas ---------- */
   const bar = $('.progress b');
@@ -136,7 +116,7 @@
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
-  if (reduced) { fruto(.6); natural(1); torra(1); }
+  if (reduced) { fruto(.6); torra(1); }
   frame();
 
   /* ---------- revelar ao entrar na tela ---------- */

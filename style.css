@@ -356,3 +356,24 @@ body.ready .headline .line{opacity:1;transform:none}
 #xicara.xicara-loop .stage{justify-content:center;padding-bottom:0}
 #xicara.xicara-loop .xicara-copy{padding-top:28vh}
 @media (max-width:760px){#xicara.xicara-loop .photo-stack video{height:100%}#xicara.xicara-loop .xicara-copy{padding-top:34vh}}
+
+/* secagem sem rolagem presa */
+.natural-sec{background:linear-gradient(180deg,#1e120a 0%,var(--green) 100%);padding:16vh var(--pad);display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(30px,5vw,80px);align-items:center}
+.natural-sec .natural-copy{padding:0;max-width:none}
+.natural-sec .meter-fill{transition:transform 1.8s cubic-bezier(.2,.7,.2,1) .3s}
+.natural-sec .natural-copy.in .meter-fill{transform:scaleX(.92)}
+.dry-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dry-steps li{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4.4;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.dry-steps li:nth-child(2){transform:translateY(40px);transition-delay:.15s}
+.dry-steps li:nth-child(3){transition-delay:.3s}
+.dry-steps li.in:nth-child(2){transform:translateY(28px)}
+.dry-steps img{width:100%;height:100%;object-fit:cover;transition:transform 6s ease-out}
+.dry-steps li.in img{transform:scale(1.08)}
+.dry-steps span{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 16px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);font-family:var(--display);font-weight:700;font-size:15px}
+.dry-steps b{color:var(--gold);margin-right:6px}
+@media (max-width:760px){
+  .natural-sec{grid-template-columns:1fr;padding:12vh 20px}
+  .dry-steps{gap:8px}
+  .dry-steps span{font-size:12px;padding:30px 10px 10px}
+  .dry-steps li:nth-child(2),.dry-steps li.in:nth-child(2){transform:none}
+}
