@@ -377,3 +377,23 @@ body.ready .headline .line{opacity:1;transform:none}
   .dry-steps span{font-size:12px;padding:30px 10px 10px}
   .dry-steps li:nth-child(2),.dry-steps li.in:nth-child(2){transform:none}
 }
+
+/* revisão mobile */
+@media (max-width:760px){
+  /* foto do produtor inteira: os dois aparecem */
+  .farmer-wrap{display:block;min-height:0;overflow:visible;padding-top:56px}
+  .farmer{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;transform:none!important}
+  .farmer-shade{top:56px;bottom:auto;height:calc(100vw * 2 / 3);background:linear-gradient(180deg,rgba(15,32,24,0) 60%,var(--deep) 100%)}
+  .quote{padding:28px 20px 10vh}
+  /* métodos mais compactos */
+  .metodo{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:14px;padding:20px 22px;min-height:0}
+  .m-num{font-size:30px;margin-bottom:0}
+  .metodo b{margin-top:0;font-size:19px}
+  .metodo span:not(.m-num){flex-basis:100%;padding-left:0}
+  .metodo i{margin-top:6px}
+}
+@media (max-width:760px){
+  .fruto-photos{top:24vh;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%)}
+  .fruto-photos .ph-fruto{height:165%;top:-8%;object-position:58% 0}
+}
+.fruto-answer{text-shadow:0 2px 18px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6)}
